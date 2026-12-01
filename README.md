@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FisgaRank — Plataforma de Torneios de Pesca Esportiva
 
-## Getting Started
+Plataforma web **PWA** para gestão completa de torneios e rankings de pesca esportiva, contemplando inscrição de competidores, envio de capturas com validação por foto/vídeo, mesa de arbitragem auditável e ranking dinâmico por categoria.
 
-First, run the development server:
+## Perfis e Fluxos Principais
+
+- **Pescador Competidor:** Acesso via smartphone (PWA instalável) para consultar a etapa ativa e a palavra-chave de validação, realizar inscrição, enviar capturas (foto com a isca + vídeo de medição na régua e soltura), acompanhar o parecer dos juízes e visualizar sua posição no ranking.
+- **Árbitro / Fiscal:** Painel dedicado de validação (`/painel/admin/registros`) para analisar a fila de capturas pendentes, conferir critérios da categoria (boca no zero, régua legível, palavra-chave, espécie e tempo limite) e aprovar ou reprovar com justificativa auditável.
+- **Organização / Administração:** Configuração flexível de etapas, regras, espécies, categorias e critérios de pontuação sem regras fixas (*hardcoded*).
+
+## Arquitetura e Tecnologias
+
+- **Front-end:** Next.js (App Router, TypeScript), Tailwind CSS e Lucide React.
+- **Banco de Dados e Persistência:** Arquitetura *Local-First* com banco relacional SQL (`node:sqlite` em modo WAL) e esquema 100% compatível com **PostgreSQL / Supabase** (`@supabase/ssr`).
+- **Infraestrutura e Deploy:** Suporte a containerização com **Docker / Docker Compose** e proxy reverso com **Caddy**.
+
+## Como executar localmente
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Acesse `http://localhost:3000` no navegador.
